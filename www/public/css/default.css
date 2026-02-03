@@ -1,0 +1,246 @@
+@import url("https://fonts.googleapis.com/css2?family=Rubik&display=swap");
+
+* {
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+  font-family: "Rubik", sans-serif;
+}
+
+/*
+Variables for this document, the purpose being to standardize padding,gaps and sizes for the document
+I've seen something similar working with shopify code, so credit for their idea? Not really cause they use .liquid and it looks very different
+I wanted to test out how 'standards' work with my files and see if its worth using.
+Could be good practice
+
+
+Going to put most *hardcoded* px values here so that they can be adjusted after the fact if required
+*/
+:root {
+  /* standard radius*/
+  --standard-radius: 1rem;
+  --small-radius: 0.5rem;
+
+  /* padding */
+  --large-padding: 3rem;
+  --standard-padding: 1.5rem;
+  --medium-padding: 0.75rem;
+  --small-padding: 0.5rem;
+  --smaller-padding: 0.25rem;
+
+  /* margins  */
+
+  --small-margin: 15px;
+  --smaller-margin: 5px;
+
+  /* These are gap sizes for document, standardized */
+  --small-gap: 0.25rem;
+  --large-gap: 2rem;
+
+  /* background size */
+  --default-background-size: 1.25em;
+
+  /* adjust this to adjust the card sizes */
+  --mincard-size: 750px;
+  --maxcard-size: 1fr;
+
+  /* max width for field elements */
+  --dynamic-max: 95svw;
+  --max-width: 500px;
+
+  /* as name states */
+  --standard-box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  --darker-box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  --grey-box-shadow: 0 0 8px 0 #989898;
+
+  /* as name states */
+  --standard-transition: background-color 0.3s ease, transform 0.3s ease;
+  --different-transition: all 0.3s ease-out;
+  /* as name states */
+  --larger-form-gap: 2rem;
+  --standard-form-gap: 8px;
+  --standard-card-gap: 1.5rem;
+
+  /* fonts */
+
+  --font-dynamic: 2em;
+
+  --font-larger: 35px;
+  --font-large: 25px;
+  --font-mid: 17px;
+  --font-medium: 15px;
+  --font-small: 5px;
+
+  /* border */
+  --border-black: 2px solid black;
+  --border-grey: 1px solid grey;
+
+  /* standard coloring */
+  --standard-blue: #007bff;
+  --darker-blue: #0056b3;
+
+  --standard-grey: #404040;
+  --light-grey: #f0f0f0;
+
+  --standard-red: #c12f3e;
+  --darker-red: #b11d29;
+
+  --standard-green: #008000;
+  --darker-green: #006400; /* Darker green for hover */
+
+  /* page standards */
+
+  --min-width: 275px;
+  --min-height: 400px;
+  --small-min-height: 300px;
+  --max-width: 1000px;
+
+  /* img width and height  */
+
+  --min-img-width: 5rem;
+  --min-img-height: 5rem;
+
+  /* card standards */
+
+  --min-card-width: 300px;
+
+  /* SVG IMG WIDTH */
+
+  --svg-standard-width: 25px;
+
+  /* User-Page standardized screen-size widths*/
+
+  --small-width: 600px;
+
+  /* Width for input form standard */
+
+  --input-form-standard-width: 90%;
+
+  /* Shadow variables */
+  --standard-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  --hover-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+
+  /* Transition variable */
+  --standard-transition: all 0.3s ease;
+}
+
+/* .logButton {
+  border-radius: var(--standard-radius);
+  margin-top: var(--small-margin);
+  margin-left: 50%;
+  transform: translateX(-50%);
+  width: 50%;
+  height: 2rem;
+  background-color: var(--standard-red);
+  color: white;
+}
+
+.logButton:hover {
+  background-color: var(--darker-red);
+  color: white;
+  transition: var(--different-transition);
+  cursor: pointer;
+}
+
+#lastLog {
+  position: fixed;
+  bottom: 0;
+  left: 50svw;
+  transform: translateX(-50%);
+  margin-bottom: 1svh;
+  border: var(--border-black);
+  border-radius: var(--standard-radius);
+  font-size: var(--font-medium);
+  padding: var(--standard-padding);
+  background-color: white;
+}
+
+.back-arrow-top-left {
+  position: fixed;
+  top: 10px;
+  left: 10px;
+  z-index: 1000;
+}
+
+.home-button-top-right {
+  position: fixed;
+  top: 10px;
+  right: 10px;
+  z-index: 1000;
+}
+
+.home-button-top-right[type="submit"] {
+  padding: 1rem var(--standard-padding);
+  background-color: #007bff;
+  color: #fff;
+  border: none;
+  border-radius: var(--small-radius);
+  font-size: var(--font-medium);
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.home-button-top-right[type="submit"]:hover {
+  background-color: #0056b3;
+}
+
+.logout-button-top-right {
+  position: fixed;
+  top: 10px;
+  right: calc(10px + 1rem + 60px);
+  z-index: 1000;
+}
+
+.logout-button-top-right[type="submit"] {
+  padding: 1rem var(--standard-padding);
+  background-color: #007bff;
+  color: #fff;
+  border: none;
+  border-radius: var(--small-radius);
+  font-size: var(--font-medium);
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.logout-button-top-right[type="submit"]:hover {
+  background-color: #0056b3;
+}
+
+.logout-button-top-right-home {
+  position: fixed;
+  top: 10px;
+  right: 10px;
+  z-index: 1000;
+}
+
+#log-button-top-right-logs {
+  position: fixed;
+  top: 10px;
+  right: 100px;
+  z-index: 1000;
+}
+
+#log-button-top-right-users {
+  position: fixed;
+  top: 10px;
+  right: 210px;
+  z-index: 1000;
+}
+#log-button-top-right-edit {
+  position: fixed;
+  top: 10px;
+  right: 325px;
+  z-index: 1000;
+}
+
+#inserts-page-top-left {
+  position: fixed;
+  top: 10px;
+  left: 10px;
+  z-index: 1000;
+} */
+
+/* this is to hide anything where a user is not an admin etc. */
+.hidden {
+  display: none !important;
+}

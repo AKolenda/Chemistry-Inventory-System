@@ -1,0 +1,55 @@
+@import "tailwindcss";
+
+/* Your custom CSS here */
+
+@keyframes scan {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(2px);
+  }
+}
+
+@variant dark (&:where(.dark, .dark *));
+
+/* Custom Animation Utility Classes */
+.animate-scan {
+  animation: scan 2s ease-in-out infinite;
+}
+
+.animate-pulse-fast {
+  animation: pulse 2.5s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+.animate-bounce-slow {
+  animation: bounce 5s infinite;
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  :root[class~="dark"] {
+    color-scheme: dark;
+  }
+
+  html {
+    @apply min-h-screen;
+  }
+
+  body {
+    @apply bg-gray-50 dark:bg-gray-900;
+  }
+}
+
+/* Set immediate dark mode background when class is present */
+html.dark {
+  @apply bg-gray-900;
+}
+
+html.dark body {
+  @apply bg-gray-900;
+}
